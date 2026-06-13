@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolão Hyti 🇧🇷</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #009c3b;
+    --verde-escuro: #007a2f;
+    --verde-claro: #00b844;
+    --amarelo: #FFDF00;
+    --amarelo-escuro: #c9ae00;
+    --preto: #0d0d0d;
+    --cinza-escuro: #1a1a1a;
+    --cinza: #2a2a2a;
+    --cinza-medio: #3a3a3a;
+    --branco: #f8f8f8;
+    --texto-muted: #888;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Barlow', sans-serif; background: var(--preto); color: var(--branco); min-height: 100vh; overflow-x: hidden; }
+
+  /* NAV */
+  nav { background: var(--cinza-escuro); border-bottom: 3px solid var(--verde); padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--amarelo); letter-spacing: 2px; text-shadow: 0 0 20px rgba(255,223,0,0.3); cursor: pointer; }
+  .logo span { color: var(--verde-claro); }
+  nav ul { list-style: none; display: flex; gap: 0.5rem; }
+  nav ul li a, nav ul li button { background: none; border: none; color: var(--branco); font-family: 'Barlow', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 0.5rem 0.8rem; border-radius: 6px; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+  nav ul li a:hover, nav ul li button:hover, nav ul li a.active, nav ul li button.active { background: var(--verde); color: #fff; }
+  .nav-user { display: flex; align-items: center; gap: 0.75rem; }
+  .btn-login { background: var(--verde) !important; color: #fff !important; border-radius: 6px !important; padding: 0.5rem 1.2rem !important; }
+  .btn-login:hover { background: var(--verde-escuro) !important; }
+  .avatar-nav { width: 36px; height: 36px; border-radius: 50%; background: var(--verde); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; cursor: pointer; border: 2px solid var(--amarelo); overflow: hidden; }
+  .avatar-nav img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* PÁGINAS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero { background: linear-gradient(160deg, #0a3d1f 0%, #0d0d0d 60%); padding: 2.5rem 1.5rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='rgba(0,156,59,0.07)' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='18' fill='none' stroke='rgba(0,156,59,0.05)' stroke-width='1'/%3E%3C/svg%3E") repeat; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 9vw, 5.5rem); color: var(--amarelo); letter-spacing: 4px; line-height: 0.9; position: relative; text-shadow: 4px 4px 0 rgba(0,0,0,0.5); }
+  .hero h1 span { color: var(--verde-claro); display: block; }
+  .btn-primary { background: var(--verde); color: #fff; border: none; padding: 0.85rem 2rem; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px; }
+  .btn-primary:hover { background: var(--verde-claro); transform: translateY(-2px); }
+  .btn-secondary { background: transparent; color: var(--amarelo); border: 2px solid var(--amarelo); padding: 0.85rem 2rem; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px; }
+  .btn-secondary:hover { background: var(--amarelo); color: var(--preto); }
+
+  /* SEÇÕES */
+  .section { padding: 3rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-title .bar { width: 4px; height: 24px; background: var(--verde); border-radius: 2px; }
+
+  /* JOGOS CARDS */
+  .jogos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .jogo-card { background: var(--cinza-escuro); border: 1px solid #333; border-radius: 12px; overflow: hidden; transition: all 0.2s; }
+  .jogo-card:hover { border-color: var(--verde); transform: translateY(-3px); }
+  .jogo-header { background: var(--cinza); padding: 0.75rem 1.25rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; }
+  .jogo-data { font-size: 0.8rem; color: #888; font-weight: 600; }
+  .jogo-status { font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; }
+  .status-aberto { background: rgba(0,156,59,0.2); color: var(--verde-claro); }
+  .status-encerrado { background: rgba(255,50,50,0.15); color: #ff6b6b; }
+  .status-encerrado-apostas { background: rgba(255,165,0,0.2); color: #ffaa44; }
+  .jogo-body { padding: 1.5rem 1.25rem; }
+  .times { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .time { text-align: center; flex: 1; }
+  .time-flag { font-size: 2.5rem; }
+  .time-nome { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 0.5rem; }
+  .vs { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: #444; }
+  .jogo-countdown { text-align: center; margin: 1rem 0; font-size: 0.8rem; color: #888; }
+  .jogo-countdown .tempo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; color: var(--amarelo); font-weight: 700; }
+  .jogo-resultado-display { text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--verde-claro); letter-spacing: 4px; margin: 0.5rem 0; }
+  .btn-apostar { width: 100%; background: var(--verde); color: #fff; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: all 0.2s; margin-top: 0.5rem; }
+  .btn-apostar:hover { background: var(--verde-claro); }
+  .btn-apostar:disabled { background: #333; color: #666; cursor: not-allowed; }
+  .apostas-count { text-align: center; font-size: 0.8rem; color: #666; margin-top: 0.5rem; }
+
+  /* RANKING */
+  .ranking-table { background: var(--cinza-escuro); border-radius: 12px; overflow: hidden; border: 1px solid #333; }
+  .ranking-header { display: grid; grid-template-columns: 60px 1fr 100px 100px; padding: 0.75rem 1.25rem; background: var(--cinza); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #666; }
+  .ranking-row { display: grid; grid-template-columns: 60px 1fr 100px 100px; padding: 1rem 1.25rem; border-top: 1px solid #222; align-items: center; transition: background 0.2s; }
+  .ranking-row:hover { background: rgba(255,255,255,0.03); }
+  .ranking-row.top1 { background: rgba(255,215,0,0.08); border-left: 3px solid gold; }
+  .ranking-row.top2 { background: rgba(192,192,192,0.06); border-left: 3px solid silver; }
+  .ranking-row.top3 { background: rgba(205,127,50,0.06); border-left: 3px solid #cd7f32; }
+  .rank-pos { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: #555; }
+  .rank-pos.gold { color: gold; }
+  .rank-pos.silver { color: silver; }
+  .rank-pos.bronze { color: #cd7f32; }
+  .rank-user { display: flex; align-items: center; gap: 0.75rem; }
+  .rank-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--verde-escuro); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; overflow: hidden; flex-shrink: 0; border: 2px solid transparent; }
+  .rank-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .top1 .rank-avatar { border-color: gold; }
+  .top2 .rank-avatar { border-color: silver; }
+  .top3 .rank-avatar { border-color: #cd7f32; }
+  .rank-nome { font-weight: 600; font-size: 0.95rem; }
+  .rank-pts { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--amarelo); text-align: right; }
+  .rank-acertos { font-size: 0.85rem; color: #666; text-align: right; }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200; display: none; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--cinza-escuro); border: 1px solid #444; border-radius: 16px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; }
+  .modal-header { padding: 1.5rem; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--cinza-escuro); z-index: 1; }
+  .modal-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; }
+  .modal-close { background: none; border: none; color: #888; font-size: 1.5rem; cursor: pointer; padding: 4px 8px; border-radius: 6px; transition: all 0.2s; }
+  .modal-close:hover { color: #fff; background: #444; }
+  .modal-body { padding: 1.5rem; }
+  .modal-footer { padding: 1.25rem 1.5rem; border-top: 1px solid #333; display: flex; gap: 0.75rem; justify-content: flex-end; }
+
+  /* FORMULÁRIO DE APOSTA */
+  .aposta-section { margin-bottom: 1.5rem; }
+  .aposta-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--verde-claro); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+  .aposta-label .pts { background: rgba(0,156,59,0.2); color: var(--verde-claro); font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; }
+  .placar-inputs { display: flex; align-items: center; gap: 1rem; }
+  .placar-input { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; flex: 1; }
+  .placar-input label { font-size: 0.8rem; color: #888; }
+  .placar-input input { width: 70px; height: 70px; background: var(--cinza); border: 2px solid #444; border-radius: 12px; color: var(--branco); font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; text-align: center; cursor: pointer; transition: border-color 0.2s; -moz-appearance: textfield; }
+  .placar-input input::-webkit-outer-spin-button, .placar-input input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .placar-input input:focus { outline: none; border-color: var(--verde); }
+  .placar-vs { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: #555; }
+  .radio-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .radio-opt { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 1rem; background: var(--cinza); border: 2px solid transparent; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+  .radio-opt:hover { border-color: #555; }
+  .radio-opt input[type="radio"] { accent-color: var(--verde); width: 16px; height: 16px; }
+  .radio-opt input[type="radio"]:checked + .radio-txt { color: var(--branco); }
+  .radio-opt:has(input:checked) { border-color: var(--verde); background: rgba(0,156,59,0.1); }
+  .radio-txt { font-size: 0.9rem; font-weight: 500; }
+  .select-input { width: 100%; background: var(--cinza); border: 2px solid #444; border-radius: 8px; color: var(--branco); font-family: 'Barlow', sans-serif; font-size: 0.9rem; padding: 0.75rem 1rem; cursor: pointer; transition: border-color 0.2s; }
+  .select-input:focus { outline: none; border-color: var(--verde); }
+  .select-input option { background: var(--cinza-escuro); }
+
+  /* AUTH MODAL */
+  .auth-tabs { display: flex; border-bottom: 1px solid #333; margin: -1.5rem -1.5rem 1.5rem; }
+  .auth-tab { flex: 1; padding: 1rem; background: none; border: none; color: #888; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; border-bottom: 3px solid transparent; transition: all 0.2s; }
+  .auth-tab.active { color: var(--verde-claro); border-bottom-color: var(--verde); }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+  .form-input { width: 100%; background: var(--cinza); border: 2px solid #444; border-radius: 8px; color: var(--branco); font-family: 'Barlow', sans-serif; font-size: 0.95rem; padding: 0.75rem 1rem; transition: border-color 0.2s; }
+  .form-input:focus { outline: none; border-color: var(--verde); }
+  .form-input::placeholder { color: #555; }
+  .avatar-upload { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .avatar-preview { width: 60px; height: 60px; border-radius: 50%; background: var(--cinza); border: 2px dashed #444; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #666; overflow: hidden; cursor: pointer; transition: border-color 0.2s; flex-shrink: 0; }
+  .avatar-preview:hover { border-color: var(--verde); }
+  .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar-upload-btn { background: var(--cinza); border: 1px solid #444; color: #ccc; padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+  .avatar-upload-btn:hover { border-color: var(--verde); color: var(--verde-claro); }
+  input[type="file"] { display: none; }
+
+  /* APOSTAS VISÍVEIS */
+  .apostas-lista { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+  .aposta-item { background: var(--cinza); border-radius: 10px; padding: 1rem; border: 1px solid #333; }
+  .aposta-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+  .aposta-user { display: flex; align-items: center; gap: 0.6rem; }
+  .aposta-pts { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--amarelo); }
+  .aposta-detalhes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .aposta-detalhe { font-size: 0.8rem; color: #888; }
+  .aposta-detalhe span { color: #ccc; font-weight: 600; }
+  .bloqueado-msg { background: rgba(255,100,0,0.1); border: 1px solid rgba(255,100,0,0.3); color: #ffaa44; text-align: center; padding: 1rem; border-radius: 8px; font-size: 0.9rem; margin-top: 1rem; }
+  .apostas-ocultas-msg { background: rgba(255,255,255,0.05); border: 1px dashed #333; color: #666; text-align: center; padding: 1.5rem; border-radius: 8px; font-size: 0.9rem; margin-top: 1rem; }
+
+  /* PERFIL */
+  .perfil-header { background: linear-gradient(135deg, #0a3d1f 0%, #1a1a1a 100%); border-radius: 16px; padding: 2rem; display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem; border: 1px solid #333; flex-wrap: wrap; }
+  .perfil-avatar { width: 90px; height: 90px; border-radius: 50%; background: var(--verde-escuro); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; border: 3px solid var(--amarelo); overflow: hidden; cursor: pointer; flex-shrink: 0; }
+  .perfil-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .perfil-info h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--amarelo); letter-spacing: 2px; }
+  .perfil-info p { color: #888; font-size: 0.9rem; }
+  .perfil-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .perfil-stat { background: var(--cinza-escuro); border: 1px solid #333; border-radius: 12px; padding: 1.25rem; text-align: center; }
+  .perfil-stat .num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--amarelo); }
+  .perfil-stat .lbl { font-size: 0.75rem; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ADMIN */
+  .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .admin-card { background: var(--cinza-escuro); border: 1px solid #333; border-radius: 12px; padding: 1.5rem; }
+  .admin-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--verde-claro); margin-bottom: 1rem; }
+  .result-inputs { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .result-input { background: var(--cinza); border: 2px solid #444; border-radius: 8px; color: var(--branco); font-family: 'Bebas Neue', sans-serif; font-size: 2rem; text-align: center; width: 60px; height: 60px; transition: border-color 0.2s; -moz-appearance: textfield; }
+  .result-input::-webkit-outer-spin-button, .result-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .result-input:focus { outline: none; border-color: var(--verde); }
+  .result-vs { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: #555; }
+  .btn-sm { background: var(--verde); color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: all 0.2s; }
+  .btn-sm:hover { background: var(--verde-claro); }
+  .btn-danger { background: #8b1a1a !important; }
+  .btn-danger:hover { background: #a52a2a !important; }
+  .btn-warning { background: #8b6914 !important; }
+  .btn-warning:hover { background: #a07d1a !important; }
+  .user-list-item { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem; border-top: 1px solid #333; }
+  .user-list-item:first-child { border-top: none; }
+
+  /* ALERTAS */
+  .alert { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.9rem; }
+  .alert-success { background: rgba(0,156,59,0.15); border: 1px solid rgba(0,156,59,0.4); color: var(--verde-claro); }
+  .alert-error { background: rgba(200,30,30,0.15); border: 1px solid rgba(200,30,30,0.4); color: #ff6b6b; }
+
+  /* ESTRELAS DECORATIVAS */
+  .trophy { font-size: 1.2rem; }
+
+  /* BADGE NOVO JOGO FORM */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* TABS DE APOSTAS */
+  .aposta-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .aposta-tab { background: var(--cinza); border: 1px solid #444; border-radius: 6px; padding: 0.4rem 0.8rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: #888; transition: all 0.2s; }
+  .aposta-tab.active { background: var(--verde); border-color: var(--verde); color: #fff; }
+
+  /* FOOTER */
+  footer { background: var(--cinza-escuro); border-top: 1px solid #333; padding: 2rem 1.5rem; text-align: center; color: #555; font-size: 0.85rem; margin-top: 4rem; }
+  footer .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--amarelo); margin-bottom: 0.5rem; }
+
+  @media (max-width: 600px) {
+    .ranking-header, .ranking-row { grid-template-columns: 50px 1fr 80px; }
+    .rank-acertos { display: none; }
+    .perfil-stats { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    nav ul { gap: 0.25rem; }
+    nav ul li a, nav ul li button { padding: 0.4rem 0.5rem; font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo" onclick="navTo('home')">Bolão<span>Hyti</span></div>
+  <ul id="main-nav">
+    <li><button onclick="navTo('home')" class="active" id="nav-home">Início</button></li>
+    <li><button onclick="navTo('jogos')" id="nav-jogos">Jogos</button></li>
+    <li><button onclick="navTo('ranking')" id="nav-ranking">Ranking</button></li>
+    <li><button onclick="navTo('perfil')" id="nav-perfil" style="display:none">Perfil</button></li>
+    <li><button onclick="navTo('admin')" id="nav-admin" style="display:none">⚙️ Admin</button></li>
+  </ul>
+  <div class="nav-user">
+    <div id="nav-logado" style="display:none; align-items:center; gap:0.75rem;">
+      <div class="avatar-nav" onclick="navTo('perfil')" id="nav-avatar-el">U</div>
+      <button onclick="logout()" style="background:none;border:none;color:#888;cursor:pointer;font-size:0.85rem;">Sair</button>
+    </div>
+    <button class="btn-login" onclick="abrirAuth()" id="nav-btn-login">Entrar</button>
+  </div>
+</nav>
+
+<!-- PÁGINA: HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h1>Bolão<span>Hyti</span></h1>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><div class="bar"></div>Próximos Jogos</div>
+    <div id="home-jogos-grid" class="jogos-grid"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><div class="bar"></div>Ranking 🏆</div>
+    <div id="home-ranking"></div>
+    <button class="btn-secondary" style="margin-top:1rem" onclick="navTo('ranking')">Ver Ranking Completo</button>
+  </div>
+</div>
+
+<!-- PÁGINA: JOGOS -->
+<div class="page" id="page-jogos">
+  <div class="section">
+    <div class="section-title"><div class="bar"></div>Todos os Jogos</div>
+    <div id="jogos-grid" class="jogos-grid"></div>
+  </div>
+</div>
+
+<!-- PÁGINA: RANKING -->
+<div class="page" id="page-ranking">
+  <div class="section">
+    <div class="section-title"><div class="bar"></div>Classificação Geral 🏆</div>
+    <div id="ranking-full"></div>
+  </div>
+</div>
+
+<!-- PÁGINA: PERFIL -->
+<div class="page" id="page-perfil">
+  <div class="section">
+    <div id="perfil-content"></div>
+  </div>
+</div>
+
+<!-- PÁGINA: ADMIN -->
+<div class="page" id="page-admin">
+  <div class="section">
+    <div class="section-title"><div class="bar"></div>⚙️ Painel Administrativo</div>
+    <div class="admin-grid" id="admin-content"></div>
+  </div>
+</div>
+
+<!-- MODAL: AUTH -->
+<div class="modal-overlay" id="modal-auth">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <div class="modal-title" id="auth-modal-title">Entrar</div>
+      <button class="modal-close" onclick="fecharModal('modal-auth')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuth('login')" id="tab-login">Login</button>
+        <button class="auth-tab" onclick="switchAuth('cadastro')" id="tab-cadastro">Cadastro</button>
+      </div>
+      <div id="auth-alert"></div>
+
+      <!-- LOGIN -->
+      <div id="form-login">
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" class="form-input" id="login-email" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" class="form-input" id="login-senha" placeholder="Sua senha">
+        </div>
+      </div>
+
+      <!-- CADASTRO -->
+      <div id="form-cadastro" style="display:none">
+        <div class="avatar-upload">
+          <div class="avatar-preview" onclick="document.getElementById('foto-input').click()" id="avatar-preview-cadastro">
+            <span style="font-size:1.5rem">📷</span>
+          </div>
+          <div>
+            <div style="font-size:0.85rem;color:#888;margin-bottom:0.5rem">Foto de perfil (opcional)</div>
+            <button class="avatar-upload-btn" onclick="document.getElementById('foto-input').click()">Escolher foto</button>
+            <input type="file" id="foto-input" accept="image/*" onchange="previewFoto(this)">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" class="form-input" id="cadastro-nome" placeholder="Seu nome completo">
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" class="form-input" id="cadastro-email" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" class="form-input" id="cadastro-senha" placeholder="Mínimo 6 caracteres">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="submitAuth()" style="width:100%;padding:0.9rem" id="btn-auth-submit">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: APOSTAS -->
+<div class="modal-overlay" id="modal-apostas">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="aposta-modal-titulo">Fazer Aposta</div>
+        <div style="font-size:0.8rem;color:#888;margin-top:4px" id="aposta-modal-subtitulo"></div>
+      </div>
+      <button class="modal-close" onclick="fecharModal('modal-apostas')">✕</button>
+    </div>
+    <div class="modal-body" id="aposta-modal-body"></div>
+    <div class="modal-footer" id="aposta-modal-footer"></div>
+  </div>
+</div>
+
+<!-- MODAL: VER APOSTAS -->
+<div class="modal-overlay" id="modal-ver-apostas">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="ver-apostas-titulo">Apostas do Jogo</div>
+      <button class="modal-close" onclick="fecharModal('modal-ver-apostas')">✕</button>
+    </div>
+    <div class="modal-body" id="ver-apostas-body"></div>
+  </div>
+</div>
+
+<!-- MODAL: NOVO JOGO (ADMIN) -->
+<div class="modal-overlay" id="modal-novo-jogo">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title">Adicionar Jogo</div>
+      <button class="modal-close" onclick="fecharModal('modal-novo-jogo')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Time da Casa</label>
+          <input type="text" class="form-input" id="nj-casa" placeholder="Ex: Brasil">
+        </div>
+        <div class="form-group">
+          <label>Bandeira Casa (emoji)</label>
+          <input type="text" class="form-input" id="nj-flag-casa" placeholder="🇧🇷">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Time Visitante</label>
+          <input type="text" class="form-input" id="nj-fora" placeholder="Ex: Argentina">
+        </div>
+        <div class="form-group">
+          <label>Bandeira Fora (emoji)</label>
+          <input type="text" class="form-input" id="nj-flag-fora" placeholder="🇦🇷">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data</label>
+          <input type="date" class="form-input" id="nj-data">
+        </div>
+        <div class="form-group">
+          <label>Horário</label>
+          <input type="time" class="form-input" id="nj-hora">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="adicionarJogo()">Adicionar Jogo</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">BolãoHyti</div>
+  <p>Feito com ⚽ e 🇧🇷 para a turma da Hyti</p>
+  <div id="footer-admin-hint" style="margin-top:1rem"></div>
+</footer>
+
+<script>
+// ===================== STATE =====================
+const JOGADORES_BRASIL = ['Alisson','Danilo','Marquinhos','Gabriel Magalhães','Guilherme Arana','Casemiro','Bruno Guimarães','Lucas Paquetá','Rodrygo','Vinícius Jr.','Endrick','Raphinha','Gabriel Martinelli','Pedro','Richarlison'];
+
+let state = {
+  usuarioLogado: null,
+  usuarios: [],
+  jogos: [
+    { id:1, casa:'Brasil', fora:'Marrocos', flagCasa:'🇧🇷', flagFora:'🇲🇦', dataHora: new Date(2026, 5, 13, 16, 0), status:'aberto', resultado:null, cartoes:null, golCasa:null, golFora:null, primeiroTempo:null },
+    { id:2, casa:'Brasil', fora:'Haiti',    flagCasa:'🇧🇷', flagFora:'🇭🇹', dataHora: new Date(2026, 5, 19, 19, 0), status:'aberto', resultado:null, cartoes:null, golCasa:null, golFora:null, primeiroTempo:null },
+    { id:3, casa:'Escócia', fora:'Brasil',  flagCasa:'🏴󠁧󠁢󠁳󠁣󠁴󠁿', flagFora:'🇧🇷', dataHora: new Date(2026, 5, 24, 14, 0), status:'aberto', resultado:null, cartoes:null, golCasa:null, golFora:null, primeiroTempo:null },
+  ],
+  apostas: [],
+  fotoBase64: null,
+};
+
+// ===================== UTILS =====================
+function salvar() { try { localStorage.setItem('bolao_hyti', JSON.stringify(state)); } catch(e){} }
+function carregar() {
+  try {
+    const d = localStorage.getItem('bolao_hyti');
+    if (d) {
+      const parsed = JSON.parse(d);
+      parsed.jogos = parsed.jogos.map(j => ({ ...j, dataHora: new Date(j.dataHora) }));
+      // Se os jogos salvos têm datas antigas (antes de hoje), redefine para os defaults
+      const temJogoAntigo = parsed.jogos.some(j => j.dataHora < new Date() && j.resultado === null);
+      if (temJogoAntigo) {
+        parsed.jogos = state.jogos; // usa os defaults atualizados
+      }
+      state = { ...state, ...parsed, jogos: parsed.jogos };
+    }
+  } catch(e) {}
+}
+function fmtData(d) { return d.toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric' }); }
+function fmtHora(d) { return d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }); }
+function avatarHtml(usuario, size=38) {
+  if (usuario && usuario.foto) return `<img src="${usuario.foto}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;">`;
+  const inicial = (usuario ? usuario.nome : 'U')[0].toUpperCase();
+  const colors = ['#007a2f','#0056b3','#7b2d8b','#c5630a','#a0213f'];
+  const ci = (usuario ? usuario.id : 0) % colors.length;
+  return `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${colors[ci]};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${size*0.35}px;flex-shrink:0;">${inicial}</div>`;
+}
+function statusJogo(jogo) {
+  if (jogo.resultado !== null) return 'encerrado';
+  const agora = new Date();
+  const limite = new Date(jogo.dataHora.getTime() - 2*60*60*1000);
+  if (agora >= limite) return 'apostas_encerradas';
+  return 'aberto';
+}
+function getVencedor(jogo) {
+  if (jogo.resultado === null) return null;
+  const [g1, g2] = jogo.resultado;
+  if (g1 > g2) return 'casa';
+  if (g1 < g2) return 'fora';
+  return 'empate';
+}
+function calcPontos(aposta, jogo) {
+  if (jogo.resultado === null) return 0;
+  let pts = 0;
+  const [g1, g2] = jogo.resultado;
+  if (aposta.placarCasa === g1 && aposta.placarFora === g2) pts += 10;
+  const venc = getVencedor(jogo);
+  if (aposta.vencedor === venc) pts += 7;
+  if (jogo.cartoes !== null && aposta.cartoes === (jogo.cartoes > 4 ? 'mais' : 'menos')) pts += 5;
+  if (jogo.golAutor && aposta.golAutor === jogo.golAutor) pts += 5;
+  if (jogo.primeiroTempo !== null && aposta.primeiroTempo === jogo.primeiroTempo) pts += 5;
+  return pts;
+}
+function atualizarPontuacoes() {
+  state.usuarios.forEach(u => {
+    let total = 0;
+    state.apostas.filter(a => a.usuarioId === u.id).forEach(a => {
+      const jogo = state.jogos.find(j => j.id === a.jogoId);
+      if (jogo) total += calcPontos(a, jogo);
+    });
+    u.pontuacaoTotal = total;
+  });
+  salvar();
+}
+function getRankingOrdenado() {
+  return [...state.usuarios].sort((a,b) => b.pontuacaoTotal - a.pontuacaoTotal);
+}
+function getAcertos(usuario) {
+  let ac = 0;
+  state.apostas.filter(a => a.usuarioId === usuario.id).forEach(a => {
+    const j = state.jogos.find(j => j.id === a.jogoId);
+    if (j && calcPontos(a, j) > 0) ac++;
+  });
+  return ac;
+}
+
+// ===================== NAV =====================
+function navTo(pg) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pg).classList.add('active');
+  document.querySelectorAll('#main-nav button').forEach(b => b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + pg);
+  if (nb) nb.classList.add('active');
+  renderPage(pg);
+  window.scrollTo(0,0);
+}
+function renderPage(pg) {
+  if (pg === 'home') renderHome();
+  if (pg === 'jogos') renderJogos();
+  if (pg === 'ranking') renderRanking();
+  if (pg === 'perfil') renderPerfil();
+  if (pg === 'admin') renderAdmin();
+}
+
+// ===================== RENDER HOME =====================
+function renderHome() {
+  // Jogos (apenas abertos/próximos)
+  const grid = document.getElementById('home-jogos-grid');
+  const proximos = state.jogos.filter(j => j.resultado === null);
+  grid.innerHTML = proximos.length ? proximos.map(jogoCardHtml).join('') : '<p style="color:#666">Nenhum jogo programado no momento.</p>';
+  // Ranking top 5
+  const rank = getRankingOrdenado().slice(0,5);
+  document.getElementById('home-ranking').innerHTML = rankingTableHtml(rank);
+  atualizarCountdowns();
+}
+
+// ===================== RENDER JOGOS =====================
+function renderJogos() {
+  document.getElementById('jogos-grid').innerHTML = state.jogos.map(jogoCardHtml).join('');
+  atualizarCountdowns();
+}
+
+function jogoCardHtml(jogo) {
+  const st = statusJogo(jogo);
+  let statusLabel = '';
+  if (st === 'aberto') statusLabel = `<span class="jogo-status status-aberto">🟢 Apostas Abertas</span>`;
+  else if (st === 'apostas_encerradas') statusLabel = `<span class="jogo-status status-encerrado-apostas">🔴 Apostas Encerradas</span>`;
+  else statusLabel = `<span class="jogo-status status-encerrado">✅ Finalizado</span>`;
+
+  const minhasApostas = state.usuarioLogado ? state.apostas.filter(a => a.usuarioId === state.usuarioLogado.id && a.jogoId === jogo.id) : [];
+  const jaApostou = minhasApostas.length > 0;
+
+  let resultadoHtml = '';
+  if (jogo.resultado !== null) {
+    resultadoHtml = `<div class="jogo-resultado-display">${jogo.resultado[0]} – ${jogo.resultado[1]}</div>`;
+  } else {
+    resultadoHtml = `<div class="jogo-countdown" data-jogo="${jogo.id}">
+      <div style="color:#888;font-size:0.78rem;">Encerra apostas em</div>
+      <div class="tempo" id="countdown-${jogo.id}">--:--:--</div>
+    </div>`;
+  }
+
+  let btnHtml = '';
+  if (st === 'aberto') {
+    if (!state.usuarioLogado) btnHtml = `<button class="btn-apostar" onclick="abrirAuth()">Entre para Apostar</button>`;
+    else if (jaApostou) btnHtml = `<button class="btn-apostar" onclick="abrirApostas(${jogo.id})">✏️ Editar Aposta</button>`;
+    else btnHtml = `<button class="btn-apostar" onclick="abrirApostas(${jogo.id})">⚽ Fazer Aposta</button>`;
+  } else if (st === 'apostas_encerradas') {
+    btnHtml = `<button class="btn-apostar" disabled>Apostas Encerradas</button>`;
+  } else {
+    btnHtml = `<button class="btn-apostar" style="background:#333;color:#aaa" onclick="verApostas(${jogo.id})">👁 Ver Apostas</button>`;
+  }
+
+  const totalApostas = state.apostas.filter(a => a.jogoId === jogo.id).length;
+
+  return `<div class="jogo-card">
+    <div class="jogo-header">
+      <div class="jogo-data">📅 ${fmtData(jogo.dataHora)} às ${fmtHora(jogo.dataHora)}</div>
+      ${statusLabel}
+    </div>
+    <div class="jogo-body">
+      <div class="times">
+        <div class="time">
+          <div class="time-flag">${jogo.flagCasa}</div>
+          <div class="time-nome">${jogo.casa}</div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="time">
+          <div class="time-flag">${jogo.flagFora}</div>
+          <div class="time-nome">${jogo.fora}</div>
+        </div>
+      </div>
+      ${resultadoHtml}
+      ${btnHtml}
+      <div class="apostas-count">${totalApostas} aposta${totalApostas !== 1 ? 's' : ''} registrada${totalApostas !== 1 ? 's' : ''}</div>
+    </div>
+  </div>`;
+}
+
+function atualizarCountdowns() {
+  state.jogos.forEach(jogo => {
+    const el = document.getElementById('countdown-' + jogo.id);
+    if (!el) return;
+    const limite = new Date(jogo.dataHora.getTime() - 2*60*60*1000);
+    const diff = limite - new Date();
+    if (diff <= 0) { el.textContent = 'Encerrado'; return; }
+    const h = Math.floor(diff/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    el.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  });
+}
+
+// ===================== RENDER RANKING =====================
+function rankingTableHtml(usuarios) {
+  if (!usuarios.length) return '<p style="color:#666;padding:1rem">Nenhum participante ainda.</p>';
+  const posClasses = ['top1 gold','top2 silver','top3 bronze','',''];
+  return `<div class="ranking-table">
+    <div class="ranking-header">
+      <div>#</div><div>Participante</div><div style="text-align:right">Pts</div><div style="text-align:right">Acertos</div>
+    </div>
+    ${usuarios.map((u,i) => {
+      const cls = posClasses[i] || '';
+      const posCls = i===0?'gold':i===1?'silver':i===2?'bronze':'';
+      const emoji = i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+      return `<div class="ranking-row ${cls}">
+        <div class="rank-pos ${posCls}">${emoji || (i+1)}</div>
+        <div class="rank-user">
+          <div class="rank-avatar">${avatarHtml(u)}</div>
+          <div class="rank-nome">${u.nome}</div>
+        </div>
+        <div class="rank-pts">${u.pontuacaoTotal}</div>
+        <div class="rank-acertos">${getAcertos(u)} ✓</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+function renderRanking() {
+  document.getElementById('ranking-full').innerHTML = rankingTableHtml(getRankingOrdenado());
+}
+
+// ===================== RENDER PERFIL =====================
+function renderPerfil() {
+  if (!state.usuarioLogado) { navTo('home'); return; }
+  const u = state.usuarioLogado;
+  const rank = getRankingOrdenado().findIndex(x => x.id === u.id) + 1;
+  const minhasApostas = state.apostas.filter(a => a.usuarioId === u.id);
+  document.getElementById('perfil-content').innerHTML = `
+    <div class="perfil-header">
+      <div class="perfil-avatar" onclick="document.getElementById('perfil-foto-input').click()">
+        ${u.foto ? `<img src="${u.foto}">` : u.nome[0].toUpperCase()}
+      </div>
+      <input type="file" id="perfil-foto-input" accept="image/*" onchange="atualizarFotoPerfil(this)" style="display:none">
+      <div class="perfil-info">
+        <h2>${u.nome}</h2>
+        <p>📧 ${u.email}</p>
+        <p style="margin-top:0.25rem;color:#666;font-size:0.8rem">Clique na foto para alterar</p>
+      </div>
+    </div>
+    <div class="perfil-stats">
+      <div class="perfil-stat"><div class="num">${u.pontuacaoTotal}</div><div class="lbl">Pontos</div></div>
+      <div class="perfil-stat"><div class="num">${rank}º</div><div class="lbl">Posição</div></div>
+      <div class="perfil-stat"><div class="num">${minhasApostas.length}</div><div class="lbl">Apostas</div></div>
+    </div>
+    <div class="section-title" style="margin-top:1rem"><div class="bar"></div>Histórico de Apostas</div>
+    ${minhasApostas.length ? minhasApostas.map(a => {
+      const j = state.jogos.find(j => j.id === a.jogoId);
+      if (!j) return '';
+      const pts = calcPontos(a, j);
+      return `<div class="aposta-item" style="margin-bottom:0.75rem">
+        <div class="aposta-item-header">
+          <div style="font-weight:700">${j.flagCasa} ${j.casa} vs ${j.fora} ${j.flagFora}</div>
+          ${j.resultado !== null ? `<div class="aposta-pts">${pts} pts</div>` : '<div style="font-size:0.8rem;color:#888">Aguardando</div>'}
+        </div>
+        <div class="aposta-detalhes">
+          <div class="aposta-detalhe">Placar: <span>${a.placarCasa} x ${a.placarFora}</span></div>
+          <div class="aposta-detalhe">Vencedor: <span>${{casa:j.casa,fora:j.fora,empate:'Empate'}[a.vencedor]||'-'}</span></div>
+          <div class="aposta-detalhe">Cartões: <span>${a.cartoes==='mais'?'Mais de 4':'Menos de 4'}</span></div>
+          <div class="aposta-detalhe">Gol: <span>${a.golAutor||'-'}</span></div>
+          <div class="aposta-detalhe">1º Tempo: <span>${{casa:'Casa Vencendo',fora:'Fora Vencendo',empate:'Empate'}[a.primeiroTempo]||'-'}</span></div>
+        </div>
+      </div>`;
+    }).join('') : '<p style="color:#666">Você ainda não fez nenhuma aposta.</p>'}
+  `;
+}
+
+// ===================== RENDER ADMIN =====================
+function renderAdmin() {
+  if (!state.usuarioLogado?.isAdmin) { navTo('home'); return; }
+  document.getElementById('admin-content').innerHTML = `
+    <div class="admin-card">
+      <h3>📅 Gerenciar Jogos</h3>
+      <button class="btn-sm" onclick="abrirModal('modal-novo-jogo')" style="margin-bottom:1rem">+ Adicionar Jogo</button>
+      ${state.jogos.map(j => `
+        <div style="padding:0.75rem 0;border-top:1px solid #333;">
+          <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.5rem">${j.flagCasa} ${j.casa} vs ${j.fora} ${j.flagFora}</div>
+          <div style="font-size:0.8rem;color:#888;margin-bottom:0.75rem">${fmtData(j.dataHora)} às ${fmtHora(j.dataHora)}</div>
+          ${j.resultado === null ? `
+            <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+              <input type="number" class="result-input" id="res-casa-${j.id}" min="0" max="20" value="0" style="width:50px;height:50px;font-size:1.5rem">
+              <span class="result-vs">x</span>
+              <input type="number" class="result-input" id="res-fora-${j.id}" min="0" max="20" value="0" style="width:50px;height:50px;font-size:1.5rem">
+              <button class="btn-sm" onclick="salvarResultado(${j.id})">Salvar Resultado</button>
+              <button class="btn-sm btn-warning" onclick="encerrarApostas(${j.id})">Encerrar Apostas</button>
+            </div>
+            <div style="margin-top:0.5rem">
+              <label style="font-size:0.75rem;color:#888">Autor do Gol (resultado):</label>
+              <select class="select-input" id="gol-autor-admin-${j.id}" style="margin-top:0.25rem">
+                <option value="">— Nenhum / Não definido —</option>
+                ${JOGADORES_BRASIL.map(p => `<option value="${p}">${p}</option>`).join('')}
+              </select>
+            </div>
+            <div style="margin-top:0.5rem">
+              <label style="font-size:0.75rem;color:#888">Total Cartões:</label>
+              <select class="select-input" id="cartoes-admin-${j.id}" style="margin-top:0.25rem">
+                <option value="">— Não definido —</option>
+                <option value="mais">Mais de 4</option>
+                <option value="menos">Menos de 4</option>
+              </select>
+            </div>
+            <div style="margin-top:0.5rem">
+              <label style="font-size:0.75rem;color:#888">Resultado 1º Tempo:</label>
+              <select class="select-input" id="1t-admin-${j.id}" style="margin-top:0.25rem">
+                <option value="">— Não definido —</option>
+                <option value="casa">Casa Vencendo</option>
+                <option value="empate">Empate</option>
+                <option value="fora">Fora Vencendo</option>
+              </select>
+            </div>
+          ` : `<div style="color:var(--verde-claro);font-weight:700">✅ Resultado: ${j.resultado[0]} x ${j.resultado[1]}</div>`}
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="admin-card">
+      <h3>👥 Usuários (${state.usuarios.length})</h3>
+      ${state.usuarios.map(u => `
+        <div class="user-list-item">
+          <div style="display:flex;align-items:center;gap:0.75rem">
+            <div style="width:32px;height:32px;border-radius:50%;overflow:hidden;">${avatarHtml(u,32)}</div>
+            <div>
+              <div style="font-size:0.9rem;font-weight:600">${u.nome}</div>
+              <div style="font-size:0.75rem;color:#888">${u.email}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem">
+            <span style="font-family:'Bebas Neue';font-size:1.2rem;color:var(--amarelo)">${u.pontuacaoTotal} pts</span>
+            <button class="btn-sm btn-danger" onclick="resetarUsuario(${u.id})">Reset</button>
+          </div>
+        </div>
+      `).join('') || '<p style="color:#666">Nenhum usuário ainda.</p>'}
+      <button class="btn-sm btn-danger" style="margin-top:1rem;width:100%" onclick="resetarTudo()">⚠️ Resetar Tudo</button>
+    </div>
+
+    <div class="admin-card">
+      <h3>⚙️ Ações Rápidas</h3>
+      <p style="font-size:0.85rem;color:#888;margin-bottom:1rem">Gerencie apostas e configurações do sistema.</p>
+      <div style="display:flex;flex-direction:column;gap:0.75rem">
+        <button class="btn-sm" onclick="atualizarPontuacoes();alert('Pontuações recalculadas!')">🔄 Recalcular Pontuações</button>
+        <button class="btn-sm btn-warning" onclick="encerrarTodasApostas()">🔒 Encerrar Todas as Apostas</button>
+        <button class="btn-sm btn-danger" onclick="if(confirm('Apagar todos os dados?'))limparTudo()">🗑️ Limpar Todos os Dados</button>
+      </div>
+      <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #333">
+        <div style="font-size:0.8rem;color:#888;margin-bottom:0.5rem">Criar conta admin de teste:</div>
+        <button class="btn-sm" onclick="criarAdmin()">Criar Admin</button>
+      </div>
+    </div>
+  `;
+}
+
+// ===================== AUTH =====================
+function abrirAuth() { abrirModal('modal-auth'); switchAuth('login'); }
+function switchAuth(modo) {
+  document.getElementById('form-login').style.display = modo==='login'?'block':'none';
+  document.getElementById('form-cadastro').style.display = modo==='cadastro'?'block':'none';
+  document.getElementById('tab-login').classList.toggle('active', modo==='login');
+  document.getElementById('tab-cadastro').classList.toggle('active', modo==='cadastro');
+  document.getElementById('btn-auth-submit').textContent = modo==='login'?'Entrar':'Criar Conta';
+  document.getElementById('auth-modal-title').textContent = modo==='login'?'Entrar':'Criar Conta';
+  document.getElementById('auth-alert').innerHTML = '';
+  state.fotoBase64 = null;
+  document.getElementById('avatar-preview-cadastro').innerHTML = '<span style="font-size:1.5rem">📷</span>';
+}
+function submitAuth() {
+  const isLogin = document.getElementById('tab-login').classList.contains('active');
+  if (isLogin) fazerLogin();
+  else fazerCadastro();
+}
+function fazerLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const senha = document.getElementById('login-senha').value;
+  const user = state.usuarios.find(u => u.email === email && u.senha === senha);
+  if (!user) { showAuthAlert('E-mail ou senha incorretos.', 'error'); return; }
+  state.usuarioLogado = user;
+  salvar();
+  fecharModal('modal-auth');
+  atualizarNavLogin();
+  navTo('home');
+}
+function fazerCadastro() {
+  const nome = document.getElementById('cadastro-nome').value.trim();
+  const email = document.getElementById('cadastro-email').value.trim();
+  const senha = document.getElementById('cadastro-senha').value;
+  if (!nome) { showAuthAlert('Informe seu nome.', 'error'); return; }
+  if (!email || !email.includes('@')) { showAuthAlert('E-mail inválido.', 'error'); return; }
+  if (senha.length < 6) { showAuthAlert('Senha deve ter no mínimo 6 caracteres.', 'error'); return; }
+  if (state.usuarios.find(u => u.email === email)) { showAuthAlert('E-mail já cadastrado.', 'error'); return; }
+  const novoUser = { id: Date.now(), nome, email, senha, foto: state.fotoBase64 || null, pontuacaoTotal: 0, isAdmin: false };
+  state.usuarios.push(novoUser);
+  state.usuarioLogado = novoUser;
+  salvar();
+  fecharModal('modal-auth');
+  atualizarNavLogin();
+  navTo('home');
+}
+function logout() {
+  state.usuarioLogado = null;
+  salvar();
+  atualizarNavLogin();
+  navTo('home');
+}
+function atualizarNavLogin() {
+  const u = state.usuarioLogado;
+  document.getElementById('nav-btn-login').style.display = u ? 'none' : '';
+  document.getElementById('nav-logado').style.display = u ? 'flex' : 'none';
+  document.getElementById('nav-perfil').style.display = u ? '' : 'none';
+  document.getElementById('nav-admin').style.display = u?.isAdmin ? '' : 'none';
+  if (u) {
+    const el = document.getElementById('nav-avatar-el');
+    if (u.foto) el.innerHTML = `<img src="${u.foto}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+    else el.textContent = u.nome[0].toUpperCase();
+  }
+}
+function showAuthAlert(msg, tipo) {
+  document.getElementById('auth-alert').innerHTML = `<div class="alert alert-${tipo==='error'?'error':'success'}">${msg}</div>`;
+}
+function previewFoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    state.fotoBase64 = e.target.result;
+    document.getElementById('avatar-preview-cadastro').innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+  };
+  reader.readAsDataURL(file);
+}
+function atualizarFotoPerfil(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    state.usuarioLogado.foto = e.target.result;
+    const idx = state.usuarios.findIndex(u => u.id === state.usuarioLogado.id);
+    if (idx >= 0) state.usuarios[idx].foto = e.target.result;
+    salvar();
+    renderPerfil();
+    atualizarNavLogin();
+  };
+  reader.readAsDataURL(file);
+}
+
+// ===================== APOSTAS =====================
+function abrirApostas(jogoId) {
+  if (!state.usuarioLogado) { abrirAuth(); return; }
+  const jogo = state.jogos.find(j => j.id === jogoId);
+  const st = statusJogo(jogo);
+  if (st !== 'aberto') return;
+  const existente = state.apostas.find(a => a.jogoId === jogoId && a.usuarioId === state.usuarioLogado.id);
+
+  document.getElementById('aposta-modal-titulo').textContent = `${jogo.flagCasa} ${jogo.casa} vs ${jogo.fora} ${jogo.flagFora}`;
+  document.getElementById('aposta-modal-subtitulo').textContent = `${fmtData(jogo.dataHora)} às ${fmtHora(jogo.dataHora)}`;
+
+  const nomeCasa = jogo.casa;
+  const nomeFora = jogo.fora;
+  const jogadores = nomeCasa === 'Brasil' || nomeFora === 'Brasil' ? JOGADORES_BRASIL : [];
+
+  document.getElementById('aposta-modal-body').innerHTML = `
+    <div class="aposta-section">
+      <div class="aposta-label">⚽ Placar Exato <span class="pts">+10 pts</span></div>
+      <div class="placar-inputs">
+        <div class="placar-input">
+          <label>${jogo.flagCasa} ${nomeCasa}</label>
+          <input type="number" id="ap-casa" min="0" max="20" value="${existente?.placarCasa ?? 0}">
+        </div>
+        <div class="placar-vs">X</div>
+        <div class="placar-input">
+          <label>${jogo.flagFora} ${nomeFora}</label>
+          <input type="number" id="ap-fora" min="0" max="20" value="${existente?.placarFora ?? 0}">
+        </div>
+      </div>
+    </div>
+
+    <div class="aposta-section">
+      <div class="aposta-label">🏆 Resultado Final <span class="pts">+7 pts</span></div>
+      <div class="radio-group">
+        ${['casa','empate','fora'].map(v => {
+          const label = v==='casa'?`${nomeCasa} Vence`:v==='empate'?'Empate':`${nomeFora} Vence`;
+          return `<label class="radio-opt"><input type="radio" name="ap-venc" value="${v}" ${existente?.vencedor===v?'checked':''}><span class="radio-txt">${label}</span></label>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="aposta-section">
+      <div class="aposta-label">🟨 Total de Cartões <span class="pts">+5 pts</span></div>
+      <div class="radio-group">
+        <label class="radio-opt"><input type="radio" name="ap-cartoes" value="mais" ${existente?.cartoes==='mais'?'checked':''}><span class="radio-txt">Mais de 4 cartões</span></label>
+        <label class="radio-opt"><input type="radio" name="ap-cartoes" value="menos" ${existente?.cartoes==='menos'?'checked':''}><span class="radio-txt">Menos de 4 cartões</span></label>
+      </div>
+    </div>
+
+    ${jogadores.length ? `
+    <div class="aposta-section">
+      <div class="aposta-label">🥅 Autor do Gol (Brasil) <span class="pts">+5 pts</span></div>
+      <select class="select-input" id="ap-gol">
+        <option value="">— Selecionar jogador —</option>
+        ${jogadores.map(p => `<option value="${p}" ${existente?.golAutor===p?'selected':''}>${p}</option>`).join('')}
+      </select>
+    </div>
+    ` : ''}
+
+    <div class="aposta-section">
+      <div class="aposta-label">⏱ Resultado do 1º Tempo <span class="pts">+5 pts</span></div>
+      <div class="radio-group">
+        ${['casa','empate','fora'].map(v => {
+          const label = v==='casa'?`${nomeCasa} Vencendo`:v==='empate'?'Empate':`${nomeFora} Vencendo`;
+          return `<label class="radio-opt"><input type="radio" name="ap-1t" value="${v}" ${existente?.primeiroTempo===v?'checked':''}><span class="radio-txt">${label}</span></label>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('aposta-modal-footer').innerHTML = `
+    <button class="btn-primary" onclick="salvarAposta(${jogoId})" style="padding:0.85rem 2rem">💾 Salvar Aposta</button>
+  `;
+  abrirModal('modal-apostas');
+}
+
+function salvarAposta(jogoId) {
+  const placarCasa = parseInt(document.getElementById('ap-casa').value) || 0;
+  const placarFora = parseInt(document.getElementById('ap-fora').value) || 0;
+  const vencedorEl = document.querySelector('input[name="ap-venc"]:checked');
+  const cartoesEl = document.querySelector('input[name="ap-cartoes"]:checked');
+  const golEl = document.getElementById('ap-gol');
+  const primeiroTempoEl = document.querySelector('input[name="ap-1t"]:checked');
+
+  if (!vencedorEl || !cartoesEl || !primeiroTempoEl) {
+    alert('Por favor, preencha todos os campos obrigatórios.');
+    return;
+  }
+
+  const idx = state.apostas.findIndex(a => a.jogoId === jogoId && a.usuarioId === state.usuarioLogado.id);
+  const aposta = {
+    id: idx>=0 ? state.apostas[idx].id : Date.now(),
+    jogoId, usuarioId: state.usuarioLogado.id,
+    placarCasa, placarFora,
+    vencedor: vencedorEl.value,
+    cartoes: cartoesEl.value,
+    golAutor: golEl ? golEl.value : '',
+    primeiroTempo: primeiroTempoEl.value,
+  };
+  if (idx >= 0) state.apostas[idx] = aposta;
+  else state.apostas.push(aposta);
+  salvar();
+  fecharModal('modal-apostas');
+  renderPage(document.querySelector('.page.active').id.replace('page-',''));
+  alert('✅ Aposta salva com sucesso!');
+}
+
+function verApostas(jogoId) {
+  const jogo = state.jogos.find(j => j.id === jogoId);
+  const st = statusJogo(jogo);
+  const apostasJogo = state.apostas.filter(a => a.jogoId === jogoId);
+
+  document.getElementById('ver-apostas-titulo').textContent = `${jogo.flagCasa} ${jogo.casa} vs ${jogo.fora} ${jogo.flagFora}`;
+  let html = '';
+
+  if (st === 'aberto') {
+    html = `<div class="apostas-ocultas-msg">🔒 As apostas ficarão visíveis após o encerramento do prazo de apostas (2h antes do jogo).</div>`;
+  } else if (!apostasJogo.length) {
+    html = `<p style="color:#666">Nenhuma aposta registrada para este jogo.</p>`;
+  } else {
+    if (jogo.resultado !== null) {
+      html += `<div class="alert alert-success" style="margin-bottom:1rem">✅ Resultado: ${jogo.resultado[0]} x ${jogo.resultado[1]}</div>`;
+    }
+    html += '<div class="apostas-lista">' + apostasJogo.map(a => {
+      const u = state.usuarios.find(u => u.id === a.usuarioId);
+      const pts = calcPontos(a, jogo);
+      return `<div class="aposta-item">
+        <div class="aposta-item-header">
+          <div class="aposta-user">
+            <div style="width:32px;height:32px;border-radius:50%;overflow:hidden;">${avatarHtml(u,32)}</div>
+            <span style="font-weight:600">${u?.nome||'Usuário'}</span>
+          </div>
+          ${jogo.resultado !== null ? `<div class="aposta-pts">${pts} pts</div>` : '<div style="font-size:0.8rem;color:#888">Aguardando</div>'}
+        </div>
+        <div class="aposta-detalhes">
+          <div class="aposta-detalhe">Placar: <span>${a.placarCasa} x ${a.placarFora}</span></div>
+          <div class="aposta-detalhe">Vencedor: <span>${{casa:jogo.casa,fora:jogo.fora,empate:'Empate'}[a.vencedor]||'-'}</span></div>
+          <div class="aposta-detalhe">Cartões: <span>${a.cartoes==='mais'?'Mais de 4':'Menos de 4'}</span></div>
+          <div class="aposta-detalhe">Gol: <span>${a.golAutor||'-'}</span></div>
+          <div class="aposta-detalhe">1º Tempo: <span>${{casa:'Casa',fora:'Fora',empate:'Empate'}[a.primeiroTempo]||'-'}</span></div>
+        </div>
+      </div>`;
+    }).join('') + '</div>';
+  }
+  document.getElementById('ver-apostas-body').innerHTML = html;
+  abrirModal('modal-ver-apostas');
+}
+
+// ===================== ADMIN AÇÕES =====================
+function salvarResultado(jogoId) {
+  const casa = parseInt(document.getElementById(`res-casa-${jogoId}`).value);
+  const fora = parseInt(document.getElementById(`res-fora-${jogoId}`).value);
+  const golAutor = document.getElementById(`gol-autor-admin-${jogoId}`)?.value || '';
+  const cartoes = document.getElementById(`cartoes-admin-${jogoId}`)?.value || null;
+  const primeiroTempo = document.getElementById(`1t-admin-${jogoId}`)?.value || null;
+  if (isNaN(casa) || isNaN(fora)) { alert('Informe o placar.'); return; }
+  const jogo = state.jogos.find(j => j.id === jogoId);
+  jogo.resultado = [casa, fora];
+  jogo.golAutor = golAutor;
+  jogo.cartoes = cartoes;
+  jogo.primeiroTempo = primeiroTempo;
+  jogo.status = 'encerrado';
+  atualizarPontuacoes();
+  salvar();
+  renderAdmin();
+  alert('✅ Resultado salvo e pontuações atualizadas!');
+}
+function encerrarApostas(jogoId) {
+  const jogo = state.jogos.find(j => j.id === jogoId);
+  jogo.status = 'apostas_encerradas';
+  salvar();
+  renderAdmin();
+}
+function encerrarTodasApostas() {
+  state.jogos.forEach(j => { if (j.resultado === null) j.status = 'apostas_encerradas'; });
+  salvar();
+  renderAdmin();
+}
+function resetarUsuario(userId) {
+  if (!confirm('Resetar pontuação deste usuário?')) return;
+  state.apostas = state.apostas.filter(a => a.usuarioId !== userId);
+  const u = state.usuarios.find(u => u.id === userId);
+  if (u) u.pontuacaoTotal = 0;
+  salvar();
+  renderAdmin();
+}
+function resetarTudo() {
+  if (!confirm('Resetar TODAS as pontuações e apostas?')) return;
+  state.apostas = [];
+  state.usuarios.forEach(u => u.pontuacaoTotal = 0);
+  salvar();
+  renderAdmin();
+}
+function limparTudo() {
+  state.apostas = [];
+  state.usuarios = state.usuarios.filter(u => u.isAdmin);
+  state.jogos.forEach(j => { j.resultado = null; j.golAutor = null; j.cartoes = null; j.primeiroTempo = null; j.status = 'aberto'; });
+  state.usuarios.forEach(u => u.pontuacaoTotal = 0);
+  salvar();
+  renderAdmin();
+}
+function adicionarJogo() {
+  const casa = document.getElementById('nj-casa').value.trim();
+  const fora = document.getElementById('nj-fora').value.trim();
+  const flagCasa = document.getElementById('nj-flag-casa').value.trim() || '🏳️';
+  const flagFora = document.getElementById('nj-flag-fora').value.trim() || '🏳️';
+  const data = document.getElementById('nj-data').value;
+  const hora = document.getElementById('nj-hora').value;
+  if (!casa || !fora || !data || !hora) { alert('Preencha todos os campos.'); return; }
+  const dataHora = new Date(`${data}T${hora}:00`);
+  state.jogos.push({ id: Date.now(), casa, fora, flagCasa, flagFora, dataHora, status:'aberto', resultado:null, cartoes:null, golAutor:null, primeiroTempo:null });
+  salvar();
+  fecharModal('modal-novo-jogo');
+  renderAdmin();
+}
+function criarAdmin() {
+  if (state.usuarios.find(u => u.email === 'admin@hyti.com')) { alert('Admin já existe! Email: admin@hyti.com | Senha: admin123'); return; }
+  const admin = { id: Date.now(), nome: 'Administrador', email: 'admin@hyti.com', senha: 'admin123', foto: null, pontuacaoTotal: 0, isAdmin: true };
+  state.usuarios.push(admin);
+  salvar();
+  alert('Admin criado!\nEmail: admin@hyti.com\nSenha: admin123');
+}
+
+// ===================== MODAL UTILS =====================
+function abrirModal(id) { document.getElementById(id).classList.add('open'); }
+function fecharModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) fecharModal(m.id); });
+});
+
+// ===================== INIT =====================
+// Dica de admin no rodapé
+function renderFooterAdmin() {
+  const hint = document.getElementById('footer-admin-hint');
+  if (!hint) return;
+  const temAdmin = state.usuarios.some(u => u.isAdmin);
+  if (!temAdmin) {
+    hint.innerHTML = `<button onclick="criarELogarAdmin()" style="background:none;border:1px solid #333;color:#555;padding:0.4rem 1rem;border-radius:6px;font-size:0.75rem;cursor:pointer;margin-top:0.25rem">⚙️ Criar conta Admin</button>`;
+  } else if (state.usuarioLogado?.isAdmin) {
+    hint.innerHTML = '';
+  } else {
+    hint.innerHTML = `<span style="color:#444;font-size:0.75rem">Admin: faça login com a conta administrador</span>`;
+  }
+}
+function criarELogarAdmin() {
+  let admin = state.usuarios.find(u => u.email === 'admin@hyti.com');
+  if (!admin) {
+    admin = { id: Date.now(), nome: 'Administrador', email: 'admin@hyti.com', senha: 'admin123', foto: null, pontuacaoTotal: 0, isAdmin: true };
+    state.usuarios.push(admin);
+    salvar();
+  }
+  state.usuarioLogado = admin;
+  salvar();
+  atualizarNavLogin();
+  renderFooterAdmin();
+  navTo('admin');
+}
+// Atalho de teclado: Ctrl+Shift+A abre admin
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+    if (state.usuarioLogado?.isAdmin) navTo('admin');
+    else criarELogarAdmin();
+  }
+});
+
+carregar();
+atualizarNavLogin();
+renderHome();
+renderFooterAdmin();
+setInterval(() => {
+  atualizarCountdowns();
+}, 1000);
+</script>
+</body>
+</html>
